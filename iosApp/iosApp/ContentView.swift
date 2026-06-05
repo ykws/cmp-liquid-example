@@ -8,7 +8,8 @@ struct ComposeView: UIViewControllerRepresentable {
         return viewController()
     }
 
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+    }
 }
 
 struct ContentView: View {
@@ -27,9 +28,13 @@ struct ContentView: View {
                     .ignoresSafeArea()
             }
 
-            Tab("Settings", systemImage: "gear") {
-                ComposeView(viewController: SettingsViewControllerKt.settingsViewController)
+            Tab("News", systemImage: "newspaper") {
+                ComposeView(viewController: NewsViewControllerKt.newsViewController)
                     .ignoresSafeArea()
+            }
+
+            Tab("Settings", systemImage: "gear") {
+                SettingsView()
             }
         }
     }

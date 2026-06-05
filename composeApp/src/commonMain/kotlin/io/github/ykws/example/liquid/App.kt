@@ -8,6 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -23,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -38,6 +42,7 @@ import helloliquid.composeapp.generated.resources.compose_multiplatform
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
     object Home : Screen("home", "Home", Icons.Default.Home)
+    object News: Screen("news", "News", Icons.Default.Newspaper)
     object Settings : Screen("settings", "Settings", Icons.Default.Settings)
 }
 
@@ -45,12 +50,12 @@ sealed class Screen(val route: String, val label: String, val icon: ImageVector)
 @Preview
 fun App() {
     MaterialTheme {
-        var currentScreen by remember { mutableStateOf<Screen>(Screen.Home) }
+        var currentScreen by remember { mutableStateOf<Screen>(Screen.Settings) }
 
         Scaffold(
             bottomBar = {
                 NavigationBar {
-                    val items = listOf(Screen.Home, Screen.Settings)
+                    val items = listOf(Screen.Home, Screen.News, Screen.Settings)
                     items.forEach { screen ->
                         NavigationBarItem(
                             icon = { Icon(screen.icon, contentDescription = screen.label) },
@@ -64,6 +69,7 @@ fun App() {
         ) { innerPadding ->
             when (currentScreen) {
                 is Screen.Home -> HomeScreen(innerPadding)
+                is Screen.News -> NewsScreen(innerPadding)
                 is Screen.Settings -> SettingsScreen(innerPadding)
             }
         }
@@ -111,7 +117,7 @@ fun HomeScreen(paddingValues: PaddingValues) {
 }
 
 @Composable
-fun SettingsScreen(paddingValues: PaddingValues) {
+fun NewsScreen(paddingValues: PaddingValues) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = paddingValues
@@ -122,6 +128,32 @@ fun SettingsScreen(paddingValues: PaddingValues) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun SettingsScreen(paddingValues: PaddingValues) {
+    var checked by remember { mutableStateOf(false) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(paddingValues),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("Vibrate on Ring")
+            Spacer(Modifier.weight(1f))
+            Switch(
+                checked = checked,
+                onCheckedChange = { checked = it }
             )
         }
     }
