@@ -34,6 +34,7 @@ kotlin {
             implementation(libs.firebase.crashlytics)
         }
         commonMain.dependencies {
+            implementation(libs.crashkios.crashlytics)
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.materialIconsExtended)

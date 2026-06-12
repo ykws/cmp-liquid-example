@@ -108,7 +108,10 @@ fun HomeScreen(paddingValues: PaddingValues) {
         }
 
         Button(
-            onClick = { showContent = !showContent },
+            onClick = {
+                // showContent = !showContent
+                throw RuntimeException("Click Crash")
+                      },
             modifier = Modifier.align(Alignment.Center)
         ) {
             Text("Click me!")
