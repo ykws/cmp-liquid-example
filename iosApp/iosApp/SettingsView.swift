@@ -11,6 +11,9 @@ struct SettingsView: View {
           systemImage: "dot.radiowaves.left.and.right",
           isOn: $vibrateOnRing
       )
+      Button("Crash") {
+        fatalError("Crash was triggered")
+      }
     }
   }
 }

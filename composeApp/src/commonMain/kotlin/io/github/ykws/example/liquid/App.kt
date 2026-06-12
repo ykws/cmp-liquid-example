@@ -156,5 +156,10 @@ fun SettingsScreen(paddingValues: PaddingValues) {
                 onCheckedChange = { checked = it }
             )
         }
+        Button(onClick = {
+            throw RuntimeException("Test Crash")
+        }) {
+            Text("Crash")
+        }
     }
 }

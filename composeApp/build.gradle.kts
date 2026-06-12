@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.googleServices)
+    alias(libs.plugins.firebaseCrashlyitcs)
 }
 
 kotlin {
@@ -29,6 +31,7 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            implementation(libs.firebase.crashlytics)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -64,6 +67,12 @@ android {
         }
     }
     buildTypes {
+        getByName("debug") {
+            // Enable Crashlytics reporting in debug builds for testing
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
+        }
         getByName("release") {
             isMinifyEnabled = false
         }
@@ -75,6 +84,7 @@ android {
 }
 
 dependencies {
+    implementation(platform(libs.firebase.bom))
     debugImplementation(compose.uiTooling)
 }
 
