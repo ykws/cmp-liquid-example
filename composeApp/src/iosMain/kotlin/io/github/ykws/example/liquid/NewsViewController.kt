@@ -7,8 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.window.ComposeUIViewController
 
 @Suppress("unused")
-fun settingsViewController() = ComposeUIViewController {
+fun newsViewController() = ComposeUIViewController {
     MaterialTheme {
-        SettingsScreen(paddingValues = WindowInsets.safeDrawing.asPaddingValues())
+        NewsScreen(paddingValues = WindowInsets.safeDrawing.asPaddingValues())
     }
 }

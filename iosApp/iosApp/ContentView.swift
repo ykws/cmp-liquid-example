@@ -27,9 +27,13 @@ struct ContentView: View {
                     .ignoresSafeArea()
             }
 
-            Tab("Settings", systemImage: "gear") {
-                ComposeView(viewController: SettingsViewControllerKt.settingsViewController)
+            Tab("News", systemImage: "newspaper") {
+                ComposeView(viewController: NewsViewControllerKt.newsViewController)
                     .ignoresSafeArea()
+            }
+
+            Tab("Settings", systemImage: "gear") {
+                SettingsView()
             }
         }
     }
