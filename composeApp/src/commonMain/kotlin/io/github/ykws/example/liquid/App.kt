@@ -39,6 +39,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 
 import helloliquid.composeapp.generated.resources.Res
 import helloliquid.composeapp.generated.resources.compose_multiplatform
+import io.sentry.kotlin.multiplatform.Sentry
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
     object Home : Screen("home", "Home", Icons.Default.Home)
@@ -108,7 +109,14 @@ fun HomeScreen(paddingValues: PaddingValues) {
         }
 
         Button(
-            onClick = { showContent = !showContent },
+            onClick = {
+                showContent = !showContent
+                try {
+                    throw Exception("Sentry works")
+                } catch (e: Exception) {
+                    Sentry.captureException(e)
+                }
+            },
             modifier = Modifier.align(Alignment.Center)
         ) {
             Text("Click me!")
