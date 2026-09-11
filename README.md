@@ -16,3 +16,14 @@ https://github.com/user-attachments/assets/00dd74c6-271e-4d6a-b306-677129fe1ddf
 ## Documentations
 
 - [Compose Multiplatform にも Liquid Glass を適用してみよう](https://qiita.com/ykws/items/0a2b702fba15f4eeb14b)
+
+## Crash report for iOS
+
+Crash reporting implementations were verified on separate branches for comparison:
+
+| Tool | Branch |
+|---|---|
+| Firebase Crashlytics | [`feature/crashlytics`](https://github.com/ykws/cmp-liquid-example/tree/feature/crashlytics) |
+| Sentry | [`feature/sentry`](https://github.com/ykws/cmp-liquid-example/tree/feature/sentry) |
+
+A detailed write-up is available in the iOSDC Japan 2026 pamphlet article: [proposal](https://fortee.jp/iosdc-japan-2026/proposal/f6e3137d-7b1e-45e7-a94d-992b5ad2b6c1)
